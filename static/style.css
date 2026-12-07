@@ -25,7 +25,9 @@ a:hover { text-decoration: underline; }
 
 /* Header */
 .hero { text-align: center; padding-top: 48px; padding-bottom: 8px; }
-h1 { font-size: 2.3rem; font-weight: 500; line-height: 1.25; margin: 0 0 22px; text-wrap: balance; }
+.hero { max-width: 1200px; }
+h1 { font-size: clamp(1.5rem, 3.1vw, 2.2rem); font-weight: 500; line-height: 1.25; margin: 0 0 22px; text-wrap: balance; }
+@media (min-width: 700px) { h1 { white-space: nowrap; } }
 .authors { font-size: 1.2rem; margin: 0 0 6px; color: var(--link); }
 .authors > span { display: inline-block; margin: 0 10px; }
 .authors a { color: inherit; text-decoration: none; }
@@ -102,7 +104,6 @@ main { padding-bottom: 48px; }
 
 @media (max-width: 640px) {
   body { font-size: 16px; }
-  h1 { font-size: 1.6rem; }
   .authors { font-size: 1.05rem; }
   .authors > span { margin: 0 6px; }
   .clips { grid-template-columns: repeat(2, 1fr); }
