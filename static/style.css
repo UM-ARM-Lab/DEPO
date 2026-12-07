@@ -28,6 +28,7 @@ a:hover { text-decoration: underline; }
 h1 { font-size: 2.3rem; font-weight: 500; line-height: 1.25; margin: 0 0 22px; text-wrap: balance; }
 .authors { font-size: 1.2rem; margin: 0 0 6px; color: var(--link); }
 .authors > span { display: inline-block; margin: 0 10px; }
+.authors a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .affil { margin: 0 0 18px; font-size: 1.05rem; }
 .note { margin: 0 0 4px; font-size: 0.95rem; color: var(--text); }
 .star { color: var(--text); font-weight: 700; font-size: 1.15em; margin-left: 1px; }
