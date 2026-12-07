@@ -8,7 +8,7 @@
   <meta property="og:title" content="DEPO: Efficient Real-World RL Post-Training in OOD Environments">
   <meta property="og:description" content="Dynamics-guided Exploration and Policy Optimization for real-world RL post-training of VLAs, without new demonstrations in the target environment.">
   <meta property="og:image" content="static/images/pull_figure.png">
-  <link rel="stylesheet" href="static/style.css?v=5">
+  <link rel="stylesheet" href="static/style.css?v=6">
 </head>
 <body>
 
@@ -45,13 +45,6 @@
     <figcaption>DEPO uses demonstrations beyond imitation. In addition to the policy, it pretrains a dynamics model and a value function from the demonstrations, and uses both to guide real-world RL in an out-of-distribution (OOD) environment where no additional demonstrations are collected.</figcaption>
   </figure>
 
-  <section>
-    <h2>Abstract</h2>
-    <p>
-      Pretrained robot policies, such as Vision-Language-Action (VLA) models, can fail after supervised fine-tuning (SFT) when the task setup changes, especially on contact-rich tasks. Real-world reinforcement learning (RL) is widely used to adapt such policies, but when the SFT policy rarely succeeds in the target environment, existing real-world RL methods become inefficient and can fail to improve the policy. We study real-world RL in such out-of-distribution (OOD) target environments. Unlike most real-world RL methods, we collect no additional demonstrations in the OOD target environment, and instead reuse the demonstrations already collected for SFT. Our key insight is that the dynamics and the task progress captured by the demonstrations transfer to the OOD target environment even when the demonstrated actions do not. We propose DEPO, Dynamics-guided Exploration and Policy Optimization, which pretrains a dynamics model and a value function from the demonstrations, and uses both models to steer the exploration of the policy and to provide model-based gradients for optimizing flow-matching policies. On two contact-rich real-world tasks where the SFT policy has a near-zero success rate, DEPO reaches a success rate of 96.7% within 75 minutes of wall-clock training time and 73.3% within 54 minutes, while the strongest baseline reaches 56.7% and 13.3% with the same number of training episodes.
-    </p>
-  </section>
-
   <section id="results">
     <h2>Real-World Results</h2>
     <p>
@@ -64,6 +57,10 @@
       <figure><img src="static/images/dishwasher_id.png" alt="Dishrack demonstration environment"><figcaption>Demonstration environment</figcaption></figure>
       <figure><img src="static/images/dishwasher_ood.png" alt="Dishrack OOD target environment"><figcaption>OOD target environment</figcaption></figure>
     </div>
+    <figure class="timelapse">
+      <div class="frame"><video controls muted playsinline preload="metadata" src="static/videos/dishrack_training_10x.mp4"></video><span class="speed">10&times;</span></div>
+      <figcaption>RL training in the OOD target environment at 10&times; speed, side camera. Every third of the 180 training episodes is shown; resets and idle gaps are omitted.</figcaption>
+    </figure>
     <div class="bars" role="img" aria-label="Dishrack final success rate over 30 evaluation episodes: DEPO 96.7 percent, Q-VGM 56.7 percent, DSRL 26.7 percent">
       <p class="bars-title">Final success rate after 180 training episodes (30 evaluation episodes)</p>
       <div class="bar-row ours"><span class="name">DEPO (ours)</span><span class="track"><span class="fill" style="width:96.7%"></span></span><span class="val">96.7% <small>29/30</small></span></div>
@@ -86,6 +83,10 @@
       <figure><img src="static/images/socket_id.png" alt="Socket demonstration environment"><figcaption>Demonstration environment</figcaption></figure>
       <figure><img src="static/images/socket_ood.png" alt="Socket OOD target environment"><figcaption>OOD target environment</figcaption></figure>
     </div>
+    <figure class="timelapse">
+      <div class="frame"><video controls muted playsinline preload="metadata" src="static/videos/socket_training_10x.mp4"></video><span class="speed">10&times;</span></div>
+      <figcaption>RL training in the OOD target environment at 10&times; speed, scene and wrist cameras. Every third of the 95 training episodes is shown.</figcaption>
+    </figure>
     <div class="bars" role="img" aria-label="Socket final success rate over 30 evaluation episodes: DEPO 73.3 percent, Q-VGM 13.3 percent, DSRL 6.7 percent">
       <p class="bars-title">Final success rate after 95 training episodes (30 evaluation episodes)</p>
       <div class="bar-row ours"><span class="name">DEPO (ours)</span><span class="track"><span class="fill" style="width:73.3%"></span></span><span class="val">73.3% <small>22/30</small></span></div>
@@ -101,20 +102,6 @@
       <figure class="fail"><video muted loop playsinline preload="metadata" src="static/videos/socket_24_fail.mp4"></video><figcaption>Failure</figcaption></figure>
       <figure class="fail"><video muted loop playsinline preload="metadata" src="static/videos/socket_30_fail.mp4"></video><figcaption>Failure</figcaption></figure>
     </div>
-  </section>
-
-  <section>
-    <h2>Method</h2>
-    <figure class="wide">
-      <img src="static/images/method.png" alt="Method overview: model-based steering for exploration and model-based gradients for policy optimization.">
-    </figure>
-    <p>
-      DEPO pretrains a lightweight latent dynamics model and a value function from the SFT demonstrations, and keeps updating both online during RL post-training.
-    </p>
-    <ul>
-      <li><strong>Exploration.</strong> The policy samples several candidate action chunks, the dynamics model predicts the latent state each candidate reaches, the value function scores the predicted states, and the executed chunk is sampled according to the scores. Steering is used only while collecting rollouts; the policy runs alone at deployment.</li>
-      <li><strong>Policy optimization.</strong> The value of an action chunk is estimated by rolling out the dynamics model and evaluating the value function at the predicted state, instead of learning a Q-function over action chunks. The gradient with respect to the action chunk is converted into local velocity updates at individual denoising steps of the flow-matching policy.</li>
-    </ul>
   </section>
 
   <section id="sim">
@@ -152,6 +139,27 @@
     <p>
       DEPO clearly outperforms all baselines on the dishrack and socket tasks, where the SFT policy starts at 0% and no baseline exceeds 20%. On stacking, where the SFT policy starts at 28%, DEPO learns faster early on and Q-VGM catches up by the end of training. The model-based gradient is the most important component on the dishrack and socket tasks, the steering speeds up learning on all three, and pretraining the dynamics model and the value function from the demonstrations is essential.
     </p>
+  </section>
+
+  <section>
+    <h2>Abstract</h2>
+    <p>
+      Pretrained robot policies, such as Vision-Language-Action (VLA) models, can fail after supervised fine-tuning (SFT) when the task setup changes, especially on contact-rich tasks. Real-world reinforcement learning (RL) is widely used to adapt such policies, but when the SFT policy rarely succeeds in the target environment, existing real-world RL methods become inefficient and can fail to improve the policy. We study real-world RL in such out-of-distribution (OOD) target environments. Unlike most real-world RL methods, we collect no additional demonstrations in the OOD target environment, and instead reuse the demonstrations already collected for SFT. Our key insight is that the dynamics and the task progress captured by the demonstrations transfer to the OOD target environment even when the demonstrated actions do not. We propose DEPO, Dynamics-guided Exploration and Policy Optimization, which pretrains a dynamics model and a value function from the demonstrations, and uses both models to steer the exploration of the policy and to provide model-based gradients for optimizing flow-matching policies. On two contact-rich real-world tasks where the SFT policy has a near-zero success rate, DEPO reaches a success rate of 96.7% within 75 minutes of wall-clock training time and 73.3% within 54 minutes, while the strongest baseline reaches 56.7% and 13.3% with the same number of training episodes.
+    </p>
+  </section>
+
+  <section>
+    <h2>Method</h2>
+    <figure class="wide">
+      <img src="static/images/method.png" alt="Method overview: model-based steering for exploration and model-based gradients for policy optimization.">
+    </figure>
+    <p>
+      DEPO pretrains a lightweight latent dynamics model and a value function from the SFT demonstrations, and keeps updating both online during RL post-training.
+    </p>
+    <ul>
+      <li><strong>Exploration.</strong> The policy samples several candidate action chunks, the dynamics model predicts the latent state each candidate reaches, the value function scores the predicted states, and the executed chunk is sampled according to the scores. Steering is used only while collecting rollouts; the policy runs alone at deployment.</li>
+      <li><strong>Policy optimization.</strong> The value of an action chunk is estimated by rolling out the dynamics model and evaluating the value function at the predicted state, instead of learning a Q-function over action chunks. The gradient with respect to the action chunk is converted into local velocity updates at individual denoising steps of the flow-matching policy.</li>
+    </ul>
   </section>
 
   <section id="bibtex">
