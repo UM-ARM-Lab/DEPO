@@ -28,8 +28,10 @@ a:hover { text-decoration: underline; }
 h1 { font-size: 2.3rem; font-weight: 500; line-height: 1.25; margin: 0 0 22px; text-wrap: balance; }
 .authors { font-size: 1.2rem; margin: 0 0 6px; color: var(--link); }
 .authors span { display: inline-block; margin: 0 10px; }
-.affil { margin: 0; font-size: 1.05rem; }
-.note { margin: 2px 0 18px; font-size: 0.9rem; color: var(--muted); }
+.affil { margin: 0 0 18px; font-size: 1.05rem; }
+.note { margin: 0 0 4px; font-size: 0.95rem; color: var(--text); }
+.star { color: var(--text); font-weight: 700; font-size: 1.15em; margin-left: 1px; }
+.note .star { margin: 0 2px 0 0; }
 .buttons { margin: 0 0 8px; }
 .btn {
   display: inline-flex; align-items: center; gap: 6px;
@@ -94,7 +96,7 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 8px; text-align
 pre { background: #f8f9fa; border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5; margin: 0; }
 code { font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
 
-footer { margin-top: 56px; padding-top: 16px; padding-bottom: 32px; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); text-align: center; }
+main { padding-bottom: 48px; }
 
 @media (max-width: 640px) {
   body { font-size: 16px; }
